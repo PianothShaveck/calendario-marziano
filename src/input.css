@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+    --font-family-sans: 'Outfit', sans-serif;
+    --font-family-mono: 'JetBrains Mono', monospace;
+
+    --color-mars-rust: #c75b39;
+    --color-mars-orange: #e07c4c;
+    --color-mars-red: #a33d29;
+    --color-mars-dark: #1a1110;
+    --color-mars-darker: #0d0908;
+}

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olympia - Calendario marziano</title>
+    <meta name="description"
+        content="Calendario marziano interattivo con 24 mesi, timer in tempo reale e festività. Ora locale di Olympia, capitale di Marte.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS compilato -->
+    <link rel="stylesheet" href="css/tailwind.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="font-sans text-gray-100 antialiased">
+    <!-- Sfondo decorativo -->
+    <div class="stars-container">
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+    </div>
+    <div class="mars-planet"></div>
+
+    <!-- Container principale -->
+    <div class="relative z-10 min-h-screen flex flex-col">
+
+        <!-- Header -->
+        <header class="border-b border-gray-800/50 bg-gray-900/30 backdrop-blur-md sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <!-- Logo -->
+                    <div class="mars-logo">
+                        <div class="mars-logo-icon"></div>
+                        <div>
+                            <h1 class="text-xl font-semibold text-white">Olympia</h1>
+                            <p class="text-xs text-gray-400 -mt-1">Calendario marziano</p>
+                        </div>
+                    </div>
+
+                    <!-- Mini timer (visibile su mobile) -->
+                    <div class="md:hidden text-right">
+                        <div id="header-time" class="text-lg font-mono text-orange-400">--:--:--</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigazione tabs -->
+        <nav class="border-b border-gray-800/50 bg-gray-900/20 backdrop-blur-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex space-x-1 overflow-x-auto">
+                    <button data-tab="today"
+                        class="tab-active px-6 py-4 text-sm font-medium text-orange-400 border-b-2 border-orange-500 whitespace-nowrap transition-colors hover:text-orange-300">
+                        🕐 Oggi
+                    </button>
+                    <button data-tab="calendar"
+                        class="px-6 py-4 text-sm font-medium text-gray-400 border-b-2 border-transparent whitespace-nowrap transition-colors hover:text-gray-200">
+                        📅 Calendario
+                    </button>
+                    <button data-tab="converter"
+                        class="px-6 py-4 text-sm font-medium text-gray-400 border-b-2 border-transparent whitespace-nowrap transition-colors hover:text-gray-200">
+                        🔄 Convertitore
+                    </button>
+                    <button data-tab="holidays"
+                        class="px-6 py-4 text-sm font-medium text-gray-400 border-b-2 border-transparent whitespace-nowrap transition-colors hover:text-gray-200">
+                        🎉 Festività
+                    </button>
+                    <button data-tab="info"
+                        class="px-6 py-4 text-sm font-medium text-gray-400 border-b-2 border-transparent whitespace-nowrap transition-colors hover:text-gray-200">
+                        ℹ️ Info
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Contenuto principale -->
+        <main class="flex-1 py-8 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+
+                <!-- Sezione: Oggi -->
+                <section data-section="today" class="fade-in">
+                    <div id="today-content">
+                        <!-- Contenuto generato dinamicamente -->
+                        <div class="text-center py-20">
+                            <div class="animate-pulse text-gray-500">Caricamento...</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sezione: Calendario -->
+                <section data-section="calendar" class="hidden fade-in">
+                    <div id="calendar-content">
+                        <!-- Contenuto generato dinamicamente -->
+                    </div>
+                </section>
+
+                <!-- Sezione: Convertitore -->
+                <section data-section="converter" class="hidden fade-in">
+                    <div class="max-w-4xl mx-auto">
+                        <h2 class="text-2xl md:text-3xl font-bold text-white mb-8">Convertitore di date</h2>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Terra → Marte -->
+                            <div class="info-box rounded-xl p-6">
+                                <h3 class="text-xl font-semibold text-orange-400 mb-4 flex items-center gap-2">
+                                    <span class="text-2xl">🌍</span>
+                                    Da Terra a Marte
+                                </h3>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm text-gray-400 mb-2">Data terrestre</label>
+                                        <input type="date" id="earth-date-input"
+                                            class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-orange-500 focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm text-gray-400 mb-2">Ora (opzionale)</label>
+                                        <input type="time" id="earth-time-input" value="12:00"
+                                            class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-orange-500 focus:outline-none">
+                                    </div>
+                                    <button onclick="convertEarthToMars()"
+                                        class="w-full py-3 bg-orange-600 hover:bg-orange-500 rounded-lg font-medium transition-colors">
+                                        Converti →
+                                    </button>
+                                    <div id="earth-to-mars-result" class="mt-4 p-4 bg-gray-800/50 rounded-lg hidden">
+                                        <!-- Risultato -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Marte → Terra -->
+                            <div class="info-box rounded-xl p-6">
+                                <h3 class="text-xl font-semibold text-orange-400 mb-4 flex items-center gap-2">
+                                    <span class="text-2xl">🔴</span>
+                                    Da Marte a Terra
+                                </h3>
+                                <div class="space-y-4">
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-sm text-gray-400 mb-2">Anno marziano</label>
+                                            <input type="number" id="mars-year-input" placeholder="es. 81"
+                                                class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-orange-500 focus:outline-none">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm text-gray-400 mb-2">Mese</label>
+                                            <select id="mars-month-input"
+                                                class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-orange-500 focus:outline-none">
+                                                <!-- Opzioni generate da JS -->
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-3 gap-3">
+                                        <div>
+                                            <label class="block text-sm text-gray-400 mb-2">Sol</label>
+                                            <input type="number" id="mars-sol-input" min="1" max="28" placeholder="1-28"
+                                                class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-orange-500 focus:outline-none">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm text-gray-400 mb-2">Ora</label>
+                                            <input type="number" id="mars-hour-input" min="0" max="23" value="12"
+                                                class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-orange-500 focus:outline-none">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm text-gray-400 mb-2">Minuti</label>
+                                            <input type="number" id="mars-minute-input" min="0" max="59" value="0"
+                                                class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-orange-500 focus:outline-none">
+                                        </div>
+                                    </div>
+                                    <button onclick="convertMarsToEarth()"
+                                        class="w-full py-3 bg-orange-600 hover:bg-orange-500 rounded-lg font-medium transition-colors">
+                                        Converti →
+                                    </button>
+                                    <div id="mars-to-earth-result" class="mt-4 p-4 bg-gray-800/50 rounded-lg hidden">
+                                        <!-- Risultato -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Info aggiuntive -->
+                        <div class="mt-8 p-4 bg-gray-800/30 rounded-lg text-sm text-gray-400">
+                            <p><strong class="text-white">Nota:</strong> La conversione si basa sul calendario Darian e
+                                sul Mars Coordinated Time (MTC).
+                                L'anno marziano 0 corrisponde al 29 dicembre 1873 sulla Terra.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sezione: Festività -->
+                <section data-section="holidays" class="hidden fade-in">
+                    <div id="holidays-content">
+                        <!-- Contenuto generato dinamicamente -->
+                    </div>
+                </section>
+
+                <!-- Sezione: Info -->
+                <section data-section="info" class="hidden fade-in">
+                    <div class="max-w-4xl mx-auto">
+                        <h2 class="text-2xl md:text-3xl font-bold text-white mb-8">Informazioni sul calendario marziano
+                        </h2>
+
+                        <!-- Olympia -->
+                        <div class="info-box rounded-xl p-6 mb-6">
+                            <h3 class="text-xl font-semibold text-orange-400 mb-4 flex items-center gap-2">
+                                <span class="text-2xl">🏛️</span>
+                                Olympia - La capitale di Marte
+                            </h3>
+                            <p class="text-gray-300 mb-4">
+                                Olympia è la capitale designata della colonia marziana, situata strategicamente
+                                ai piedi del Monte Olimpo (Olympus Mons), il vulcano più alto del sistema solare.
+                                La città funge da centro amministrativo e culturale di tutte le colonie marziane.
+                            </p>
+                            <div class="grid md:grid-cols-2 gap-4 text-sm">
+                                <div class="bg-gray-800/50 rounded-lg p-4">
+                                    <div class="text-gray-400">Coordinate</div>
+                                    <div class="text-white font-mono">18.65°N, 226.2°E</div>
+                                </div>
+                                <div class="bg-gray-800/50 rounded-lg p-4">
+                                    <div class="text-gray-400">Fuso orario</div>
+                                    <div class="text-white font-mono">MTC (Mars Coordinated Time)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Il tempo marziano -->
+                        <div class="info-box rounded-xl p-6 mb-6">
+                            <h3 class="text-xl font-semibold text-orange-400 mb-4 flex items-center gap-2">
+                                <span class="text-2xl">⏱️</span>
+                                Il tempo su Marte
+                            </h3>
+                            <div class="space-y-4 text-gray-300">
+                                <p>
+                                    Il tempo marziano si basa sul <strong class="text-white">sol</strong>, il giorno
+                                    marziano,
+                                    che dura circa <strong class="text-white">24 ore e 39 minuti</strong> terrestri.
+                                </p>
+                                <div class="grid md:grid-cols-3 gap-4">
+                                    <div class="bg-gray-800/50 rounded-lg p-4 text-center">
+                                        <div class="text-3xl font-bold text-orange-400">24:39:35</div>
+                                        <div class="text-sm text-gray-400 mt-1">Durata di un sol</div>
+                                    </div>
+                                    <div class="bg-gray-800/50 rounded-lg p-4 text-center">
+                                        <div class="text-3xl font-bold text-orange-400">668-669</div>
+                                        <div class="text-sm text-gray-400 mt-1">Sol per anno</div>
+                                    </div>
+                                    <div class="bg-gray-800/50 rounded-lg p-4 text-center">
+                                        <div class="text-3xl font-bold text-orange-400">~687</div>
+                                        <div class="text-sm text-gray-400 mt-1">Giorni terrestri/anno</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Il calendario Darian -->
+                        <div class="info-box rounded-xl p-6 mb-6">
+                            <h3 class="text-xl font-semibold text-orange-400 mb-4 flex items-center gap-2">
+                                <span class="text-2xl">📅</span>
+                                Il calendario Darian
+                            </h3>
+                            <div class="space-y-4 text-gray-300">
+                                <p>
+                                    Questo calendario si basa sul sistema <strong class="text-white">Darian</strong>,
+                                    proposto da Thomas Gangale nel 1985. È strutturato in 24 mesi che riflettono
+                                    il passaggio del Sole attraverso le 12 costellazioni dello zodiaco, usando
+                                    sia nomi latini che sanscriti.
+                                </p>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-sm">
+                                        <thead>
+                                            <tr class="border-b border-gray-700">
+                                                <th class="text-left py-2 px-3 text-gray-400">Stagione</th>
+                                                <th class="text-left py-2 px-3 text-gray-400">Mesi</th>
+                                                <th class="text-right py-2 px-3 text-gray-400">Sol totali</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-gray-800">
+                                            <tr>
+                                                <td class="py-2 px-3">🌱 Primavera</td>
+                                                <td class="py-2 px-3 font-mono text-xs">Sagittarius → Kumbha</td>
+                                                <td class="py-2 px-3 text-right">167</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2 px-3">☀️ Estate</td>
+                                                <td class="py-2 px-3 font-mono text-xs">Pisces → Rishabha</td>
+                                                <td class="py-2 px-3 text-right">167</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2 px-3">🍂 Autunno</td>
+                                                <td class="py-2 px-3 font-mono text-xs">Gemini → Simha</td>
+                                                <td class="py-2 px-3 text-right">167</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2 px-3">❄️ Inverno</td>
+                                                <td class="py-2 px-3 font-mono text-xs">Virgo → Vrishchika</td>
+                                                <td class="py-2 px-3 text-right">167-168</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p class="text-sm text-gray-400">
+                                    * L'ultimo mese (Vrishchika) ha 28 sol negli anni bisestili, 27 altrimenti.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Anno bisestile -->
+                        <div class="info-box rounded-xl p-6 mb-6">
+                            <h3 class="text-xl font-semibold text-orange-400 mb-4 flex items-center gap-2">
+                                <span class="text-2xl">🔄</span>
+                                Anni bisestili marziani
+                            </h3>
+                            <div class="space-y-4 text-gray-300">
+                                <p>
+                                    Gli anni marziani bisestili seguono le regole di intercalazione Darian
+                                    (Gangale, 2006), che producono una lunghezza media dell'anno di
+                                    <strong class="text-white">~668.591 sol</strong>.
+                                </p>
+                                <div class="bg-gray-800/50 rounded-lg p-4">
+                                    <h4 class="text-white font-semibold mb-2">Regole di intercalazione</h4>
+                                    <ul class="list-disc list-inside space-y-1 text-sm">
+                                        <li>Gli anni <strong class="text-orange-300">dispari</strong> sono bisestili
+                                            (669 sol)</li>
+                                        <li>Gli anni <strong class="text-orange-300">pari</strong> sono comuni (668 sol)
+                                        </li>
+                                        <li>Eccezione: anni divisibili per 10 → comuni</li>
+                                        <li>Eccezione all'eccezione: anni divisibili per 100 → bisestili</li>
+                                        <li>Eccezione finale: anni divisibili per 1000 → comuni</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Come viene calcolato l'orario -->
+                        <div class="info-box rounded-xl p-6 mb-6">
+                            <h3 class="text-xl font-semibold text-orange-400 mb-4 flex items-center gap-2">
+                                <span class="text-2xl">🧮</span>
+                                Come viene calcolato l'orario
+                            </h3>
+                            <div class="space-y-4 text-gray-300">
+                                <p>
+                                    L'orario marziano mostrato su questo sito viene calcolato in tempo reale
+                                    a partire dalla data e ora terrestri correnti, usando formule astronomiche precise.
+                                </p>
+
+                                <div class="bg-gray-800/50 rounded-lg p-4">
+                                    <h4 class="text-white font-semibold mb-2">Passaggi del calcolo</h4>
+                                    <ol class="list-decimal list-inside space-y-2 text-sm">
+                                        <li>Si converte la data/ora terrestre in <strong class="text-orange-300">Julian
+                                                Date</strong> (giorni dal 1° gennaio 4713 a.C.)</li>
+                                        <li>Si calcola il numero di secondi terrestri dall'<strong
+                                                class="text-orange-300">epoca marziana</strong> (29 dicembre 1873, ore
+                                            12:00 UTC)</li>
+                                        <li>Si divide per <strong class="text-orange-300">88.775,244 secondi</strong>
+                                            (durata di un sol) per ottenere i sol totali</li>
+                                        <li>Si divide per <strong class="text-orange-300">668,5991 sol/anno</strong> per
+                                            determinare l'anno marziano</li>
+                                        <li>La parte frazionaria del sol viene convertita in ore, minuti e secondi
+                                            marziani</li>
+                                    </ol>
+                                </div>
+
+                                <div class="bg-gray-800/50 rounded-lg p-4">
+                                    <h4 class="text-white font-semibold mb-2">Perché il 29 dicembre 1873?</h4>
+                                    <p class="text-sm">
+                                        Questa data è l'<strong class="text-orange-300">epoca Darian</strong>, scelta
+                                        perché corrisponde
+                                        all'equinozio di primavera marziano dell'emisfero nord dell'anno 0. Da quel
+                                        momento,
+                                        ogni nuovo anno marziano inizia con l'equinozio di primavera nord.
+                                    </p>
+                                </div>
+
+                                <div class="bg-gray-800/50 rounded-lg p-4">
+                                    <h4 class="text-white font-semibold mb-2">Ore marziane vs ore terrestri</h4>
+                                    <p class="text-sm">
+                                        Un sol marziano è diviso in <strong class="text-orange-300">24 ore
+                                            marziane</strong>,
+                                        ognuna leggermente più lunga di un'ora terrestre (circa 61 minuti e 36 secondi
+                                        terrestri).
+                                        Questo permette di mantenere un formato orario familiare.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Settimana marziana -->
+                        <div class="info-box rounded-xl p-6 mb-6">
+                            <h3 class="text-xl font-semibold text-orange-400 mb-4 flex items-center gap-2">
+                                <span class="text-2xl">📆</span>
+                                La settimana marziana
+                            </h3>
+                            <div class="space-y-4 text-gray-300">
+                                <p>
+                                    Come sulla Terra, la settimana marziana ha <strong class="text-white">7
+                                        giorni</strong>.
+                                    I nomi derivano dai corpi celesti, seguendo la tradizione latina.
+                                </p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-2">
+                                    <div class="bg-gray-800/50 rounded-lg p-3 text-center">
+                                        <div class="text-orange-400 font-bold">Sol</div>
+                                        <div class="text-xs text-gray-400">Sol Solis</div>
+                                        <div class="text-xs text-gray-500 mt-1">☀️ Sole</div>
+                                    </div>
+                                    <div class="bg-gray-800/50 rounded-lg p-3 text-center">
+                                        <div class="text-orange-400 font-bold">Lun</div>
+                                        <div class="text-xs text-gray-400">Sol Lunae</div>
+                                        <div class="text-xs text-gray-500 mt-1">🌙 Luna</div>
+                                    </div>
+                                    <div class="bg-gray-800/50 rounded-lg p-3 text-center">
+                                        <div class="text-orange-400 font-bold">Mar</div>
+                                        <div class="text-xs text-gray-400">Sol Martis</div>
+                                        <div class="text-xs text-gray-500 mt-1">🔴 Marte</div>
+                                    </div>
+                                    <div class="bg-gray-800/50 rounded-lg p-3 text-center">
+                                        <div class="text-orange-400 font-bold">Mer</div>
+                                        <div class="text-xs text-gray-400">Sol Mercurii</div>
+                                        <div class="text-xs text-gray-500 mt-1">☿️ Mercurio</div>
+                                    </div>
+                                    <div class="bg-gray-800/50 rounded-lg p-3 text-center">
+                                        <div class="text-orange-400 font-bold">Gio</div>
+                                        <div class="text-xs text-gray-400">Sol Iovis</div>
+                                        <div class="text-xs text-gray-500 mt-1">♃ Giove</div>
+                                    </div>
+                                    <div class="bg-gray-800/50 rounded-lg p-3 text-center">
+                                        <div class="text-orange-400 font-bold">Ven</div>
+                                        <div class="text-xs text-gray-400">Sol Veneris</div>
+                                        <div class="text-xs text-gray-500 mt-1">♀️ Venere</div>
+                                    </div>
+                                    <div class="bg-gray-800/50 rounded-lg p-3 text-center">
+                                        <div class="text-orange-400 font-bold">Sab</div>
+                                        <div class="text-xs text-gray-400">Sol Saturni</div>
+                                        <div class="text-xs text-gray-500 mt-1">♄ Saturno</div>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-gray-400">
+                                    Il giorno della settimana viene calcolato contando i sol totali dall'epoca
+                                    e applicando modulo 7. Passa il mouse sui giorni nel calendario per vedere
+                                    il nome completo del giorno.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Crediti -->
+                        <div class="info-box rounded-xl p-6 bg-gradient-to-r from-orange-900/20 to-transparent">
+                            <h3 class="text-xl font-semibold text-orange-400 mb-4 flex items-center gap-2">
+                                <span class="text-2xl">🔴</span>
+                                Informazioni sul progetto
+                            </h3>
+                            <p class="text-gray-300 mb-4">
+                                Questo calendario marziano è un progetto educativo e di fantasia che combina
+                                dati scientifici reali con elementi inventati per creare un sistema temporale
+                                coerente per un'ipotetica civiltà marziana.
+                            </p>
+                            <p class="text-gray-400 text-sm">
+                                Basato sul calendario Darian di Thomas Gangale e sui dati orbitali della NASA.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="border-t border-gray-800/50 bg-gray-900/30 backdrop-blur-md py-6 px-4">
+            <div class="max-w-7xl mx-auto text-center text-sm text-gray-500">
+                <p>🔴 Olympia - Calendario marziano</p>
+                <p class="mt-1">Basato sul calendario Darian • Dati orbitali NASA</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/mars-time.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- Script per aggiornare il mini timer nell'header -->
+    <script>
+        setInterval(() => {
+            const headerTime = document.getElementById('header-time');
+            if (headerTime && window.MarsTime) {
+                const mt = MarsTime.getCurrentMarsTime();
+                headerTime.textContent = MarsTime.formatMarsTime(mt);
+            }
+        }, 1000);
+    </script>
+</body>
+
+</html>
